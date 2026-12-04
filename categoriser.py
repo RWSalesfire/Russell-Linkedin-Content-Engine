@@ -3,6 +3,7 @@ import logging
 
 import anthropic
 
+from llm import response_text
 from config import ANTHROPIC_API_KEY, CATEGORIES, HAIKU_MODEL, SCORING_CRITERIA
 
 logger = logging.getLogger(__name__)
@@ -81,7 +82,7 @@ def categorise_and_score(articles):
         messages=[{"role": "user", "content": user_text}],
     )
 
-    raw = response.content[0].text.strip()
+    raw = response_text(response).strip()
 
     # Strip markdown code fences if present
     if raw.startswith("```"):

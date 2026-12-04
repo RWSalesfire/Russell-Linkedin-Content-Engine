@@ -19,7 +19,11 @@ OBSIDIAN_VAULT_PATH = os.getenv(
 
 # Model IDs
 HAIKU_MODEL = "claude-haiku-4-5-20251001"
-SONNET_MODEL = "claude-sonnet-4-5-20250929"
+SONNET_MODEL = "claude-sonnet-5-5"
+
+# Sonnet 5.5 thinks before it writes and that thinking counts towards
+# max_tokens, so this is headroom, not a target length. Prompts set length.
+GENERATION_MAX_TOKENS = 16000
 
 # Pipeline settings
 LOOKBACK_HOURS = 24

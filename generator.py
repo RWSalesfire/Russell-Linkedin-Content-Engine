@@ -15,6 +15,7 @@ from config import (
     DAY_FORMAT_MAP,
     DAY_TOPIC_WEIGHTS,
     DRAFT_COUNT,
+    GENERATION_MAX_TOKENS,
     ORIGINAL_PROMPT_TYPES,
     PERSONAL_ANGLE_BANK,
     PERSONAS,
@@ -23,6 +24,7 @@ from config import (
     SONNET_MODEL,
     VOICE_SYSTEM_PROMPT,
 )
+from llm import response_text
 
 logger = logging.getLogger(__name__)
 
@@ -498,18 +500,16 @@ def generate_single_draft(article, persona, content_format=None):
         f"URL: {article.get('url', '')}"
     )
 
-    max_tokens = 2048 if fmt == "carousel" else 1500 if fmt == "story_prompt" else 1024
-
     logger.info(f"Generating {fmt} draft for: {article['title']} (persona: {persona})")
 
     response = client.messages.create(
         model=SONNET_MODEL,
-        max_tokens=max_tokens,
+        max_tokens=GENERATION_MAX_TOKENS,
         system=system,
         messages=[{"role": "user", "content": user_text}],
     )
 
-    raw = response.content[0].text
+    raw = response_text(response)
     draft = parse_draft(raw)
     draft["persona"] = persona
     draft["article"] = article
@@ -547,12 +547,12 @@ def generate_original_draft():
 
     response = client.messages.create(
         model=SONNET_MODEL,
-        max_tokens=1024,
+        max_tokens=GENERATION_MAX_TOKENS,
         system=ORIGINAL_PROMPT_SYSTEM,
         messages=[{"role": "user", "content": user_text}],
     )
 
-    raw = response.content[0].text
+    raw = response_text(response)
     draft = parse_draft(raw)
     draft["persona"] = "Original"
     draft["article"] = {
