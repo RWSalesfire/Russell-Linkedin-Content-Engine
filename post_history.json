@@ -5016,6 +5016,38 @@
       "source": "Substack Digest",
       "angle": "Reflective essay on rest and wellness using literary and personal observation.",
       "content_format": "text"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "AI in eCommerce",
+      "persona": "The eCommerce Observer",
+      "source": "AI for eCommerce Newsletter",
+      "angle": "ChatGPT recommends competitors 85% more from third-party pages than direct brand sites.",
+      "content_format": "scaffold"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "Behavioural Science",
+      "persona": "The Human",
+      "source": "Unknown Newsletter (phill agnew <phill@nudgepodcast.com>)",
+      "angle": "Limited choice paradoxically improves customer satisfaction and decision quality.",
+      "content_format": "text"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "AI",
+      "persona": "The Sales Realist",
+      "source": "The Rundown AI",
+      "angle": "AI breakthroughs prompt Big Tech to reconsider encryption strategies.",
+      "content_format": "text"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "AI in Sales",
+      "persona": "The Honest AI User",
+      "source": "Leveling Up (Eric Siu)",
+      "angle": "Live workshop on building AI SDRs to automate prospect qualification and outreach.",
+      "content_format": "carousel"
     }
   ]
 }
